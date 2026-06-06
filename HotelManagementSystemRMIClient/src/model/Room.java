@@ -1,0 +1,101 @@
+package model;
+
+import java.io.Serializable;
+import java.util.Set;
+
+/**
+ *
+ * @author jeremie
+ */
+public class Room implements Serializable{
+    
+    public static final long serialVersionUid = 1L;
+
+    private int id;
+    
+    private String roomNumber;
+    
+    private ERoomType roomType;
+    
+    private Double price;
+    
+    private ERoomStatus status;
+    
+    private Hotel hotel;
+    
+    private Set<Booking> bookings;
+
+    public Room(int id, String roomNumber, ERoomType roomType, Double price, ERoomStatus status, Hotel hotel, Set<Booking> bookings) {
+        this.id = id;
+        this.roomNumber = roomNumber;
+        this.roomType = roomType;
+        this.price = price;
+        this.status = status;
+        this.hotel = hotel;
+        this.bookings = bookings;
+    }
+
+    public Room() {
+    }
+
+    public Room(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getRoomNumber() {
+        return roomNumber;
+    }
+
+    public void setRoomNumber(String roomNumber) {
+        this.roomNumber = roomNumber;
+    }
+
+    public ERoomType getRoomType() {
+        return roomType;
+    }
+
+    public void setRoomType(ERoomType roomType) {
+        this.roomType = roomType;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public ERoomStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ERoomStatus status) {
+        this.status = status;
+    }
+
+    public Hotel getHotel() {
+        return hotel;
+    }
+
+    public void setHotel(Hotel hotel) {
+        this.hotel = hotel;
+    }
+
+    public Set<Booking> getBookings() {
+        return bookings;
+    }
+
+    public void setBookings(Set<Booking> bookings) {
+        this.bookings = bookings;
+    }
+    
+}

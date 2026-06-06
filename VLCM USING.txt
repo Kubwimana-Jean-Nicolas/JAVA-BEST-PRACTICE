@@ -1,0 +1,48 @@
+             VLCM USING 
+------------------ --------------------
+1. 192.168.10.0/29      255.255.255.248
+2. 192.168.10.8/29      255.255.255.248
+3. 192.168.10.16/29     255.255.255.248
+4. 192.168.10.24/29     255.255.255.248
+
+5. 192.168.10.32/30     255.255.255.252
+6. 192.168.10.36/30     255.255.255.252
+7. 192.168.10.40/30     255.255.255.252
+
+8. 192.168.10.44/29     255.255.255.248
+
+
+
+OSPF
+-------------------------------
+
+which interval For hello packet
+by forwarding detection(research  BFD) speed up the convergence
+algorithm of OSPF TAKE 30s.
+-----------------------------------------------------------------
+RESEARCH TO THIS
+----------------
+##DD
+##*LSA: 
+ *LSR 
+ *LSU 
+ *LSACK
+passive interface =  because every port is capable to send hello packet we close this port passive defa
+
+
+--------------------------
+## INTER LO0
+## ip ospf 80 area 27 
+##done
+------------------------
+int g0/0/0
+ip ospf network point-to-point
+------------------------------
+IN THE MULTILAYER OSPF ROUTERS 
+WE CAN DO REDISTRIBUTION CONNECTED INSTEAD OF LISTING NETWORKS.
+##ROUTER OSPF 80
+##REDISTRIBUTED CONNECTED
+----------------------------------------------------------------
+
+
+ABR THE THIRD ONE

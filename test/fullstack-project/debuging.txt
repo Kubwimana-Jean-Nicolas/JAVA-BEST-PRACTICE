@@ -1,0 +1,3 @@
+i want to be able to perform all the crud operation on ROOMS and BOOKINGS page;
+on Rooms: be able to get all romms, get a single room by id, add new room, update a room.
+on bookings: get all bookings, create a booking, cancel a booking , update the booking release to true so that the room become available.NB: YOU also need to update the room so that it become available.

@@ -1,0 +1,136 @@
+# Student Management System - Bash Script Project
+
+## Complete Project Documentation
+
+---
+
+## 1. Project Overview
+
+A menu-driven Bash script that manages student records by storing information in a structured directory format.
+
+**Author:** [Your Name]
+**Date:** [Current Date]
+**Script Name:** `student_manager.sh`
+
+---
+
+## 2. Complete Script (`student_manager.sh`)
+
+```bash
+#!/bin/bash
+
+# Student Management System
+# A simple system to manage student records
+
+# Main menu loop
+while true; do
+    # Display menu
+    echo "====== Student Management System ======"
+    echo "1. Add New Student"
+    echo "2. View Student Record"
+    echo "3. List All Students"
+    echo "4. Exit"
+    echo "======================================="
+    echo -n "Choose an option: "
+    
+    # Read user choice
+    read choice
+    
+    # Handle menu options using case statement
+    case $choice in
+        1)
+            # Option 1: Add New Student
+            echo ""
+            echo "--- Add New Student ---"
+            
+            # Get student details
+            echo -n "Enter Full Name: "
+            read full_name
+            echo -n "Enter Registration Number: "
+            read reg_number
+            echo -n "Enter Course: "
+            read course
+            
+            # Create students directory if it doesn't exist
+            if [ ! -d "students" ]; then
+                mkdir students
+            fi
+            
+            # Check if student already exists
+            if [ -d "students/$reg_number" ]; then
+                echo "Student already exists."
+            else
+                # Create student directory
+                mkdir "students/$reg_number"
+                
+                # Save student details to info.txt
+                echo "Full Name: $full_name" > "students/$reg_number/info.txt"
+                echo "Registration Number: $reg_number" >> "students/$reg_number/info.txt"
+                echo "Course: $course" >> "students/$reg_number/info.txt"
+                
+                echo "Student added successfully."
+            fi
+            echo ""
+            ;;
+            
+        2)
+            # Option 2: View Student Record
+            echo ""
+            echo "--- View Student Record ---"
+            
+            # Get registration number
+            echo -n "Enter Registration Number: "
+            read reg_number
+            
+            # Check if student exists
+            if [ -d "students/$reg_number" ]; then
+                # Display student information
+                echo ""
+                echo "Student Record:"
+                echo "---------------"
+                cat "students/$reg_number/info.txt"
+                echo "---------------"
+            else
+                echo "Student record not found."
+            fi
+            echo ""
+            ;;
+            
+        3)
+            # Option 3: List All Students
+            echo ""
+            echo "--- List All Students ---"
+            
+            # Check if students directory exists and is not empty
+            if [ ! -d "students" ] || [ -z "$(ls -A students 2>/dev/null)" ]; then
+                echo "No student records found."
+            else
+                echo "Registration Numbers:"
+                echo "---------------------"
+                # List all student directories
+                for student_dir in students/*/; do
+                    if [ -d "$student_dir" ]; then
+                        # Extract just the registration number from the path
+                        reg_number=$(basename "$student_dir")
+                        echo "$reg_number"
+                    fi
+                done
+            fi
+            echo ""
+            ;;
+            
+        4)
+            # Option 4: Exit
+            echo ""
+            echo "Exiting program..."
+            exit 0
+            ;;
+            
+        *)
+            # Invalid option
+            echo ""
+            echo "Invalid option. Please choose 1-4."
+            echo ""
+            ;;
+    esac
+done

@@ -1,0 +1,33 @@
+### Step-by-Step Execution Commands
+
+#### 1. Backend Setup & Run
+Open a terminal and run:
+```powershell
+cd backend
+mvn clean install -DskipTests
+mvn spring-boot:run
+```
+*Note: Backend runs on http://localhost:8080*
+
+#### 2. Frontend Setup & Run
+Open a second terminal and run:
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+*Note: Frontend runs on http://localhost:5173*
+
+---
+
+### Project Update Summary (Study Room Booking System)
+
+We have successfully transformed the project from a basic task manager into a specialized **Study Room Booking System**.
+
+**Key Changes Applied:**
+1.  **Dynamic Availability:** The Rooms page now calculates real-time availability by checking against active bookings. Rooms show as "Occupied" if a student has an unreleased booking.
+2.  **Logic Correction:** Fixed the inverted "released" logic. New bookings are now "Active" by default, and the "Release" action correctly marks them as "Released" (true).
+3.  **API Compatibility:** Added support for both `/api/bookings` and `/api/booking` endpoints to ensure full compatibility with the requested frontend calls.
+4.  **Accessibility (WCAG):** Implemented semantic HTML, ARIA labels, and explicit focus management for a high-quality, accessible user experience.
+5.  **Navigation:** Ensured clear, top-left navigation buttons to toggle between the Rooms and Bookings views.
+6.  **Documentation:** Updated the root README.md with the new project scope, features, and technical details.

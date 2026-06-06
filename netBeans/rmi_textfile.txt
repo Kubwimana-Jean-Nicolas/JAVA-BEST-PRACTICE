@@ -1,0 +1,50 @@
+
+
+			Java Programming Language
+			-------------------------
+
+ 				RMI
+ RMI stands for Remote Method Invocation, is one Java Technology which is used to develop a distributed Java Application, 
+
+ In order to develop a Distributed Java application with RMI, you need to have server and client all able to communicate to each via a network,
+
+ Note:
+ 	1. Inorder Server and Client to communicate different gateway should be configured, where on server side you configure gateway called SKELETON, whereas Client is STUB.
+
+ Events happening on STUB (Client side)
+ --------------------------------------
+ 1. It initiate communicate with Server side.
+ 2. It invokes methods remotely exposed by server
+ 3. It await feedback/response from server
+ 4. It communicate the received feedback/response to client
+
+ Events happening on SKELETON (Server-side)
+ ------------------------------------------
+ 1. It accept/ reject incoming request from client through STUB gateway
+ 2. It execute the method invoked by clients
+ 3. It sends the response to clients
+
+
+ Steps to configure Client Application
+ --------------------------------------
+ 1. Import Required Libraries
+ 2. Create POJO class without JPA Annotation which implement Serializable, and should be created under model package
+ 3. Each POJO should have it's own Java Interface class which is composed with Methods exposed by server and should be created under service package
+ 4. All Java SWING Classess should created under view package
+
+ Steps to configure Server Application
+ -------------------------------------
+ 1. Import required libraries
+ 2. Hibernate configuration should be found on server side:
+ 3. Import HibernateUtil under DAO Package
+ 4. Create POJO classes with JPA annotations which implement Serializable, and should be created under model package
+ 5. Each POJO class should have Java Interface class which have methods to be invoked by clients, and each Method should throw RemoteException, should be created under service package and each Java Interface class should extends Remote
+ 6. Each Java Interface Class created in (5) should have its own Java Implementation class, and each class should extends UnicastRemoteObject and implements its Java Interface class. it should be created under implementation package 
+ 7. SKELETON configuration should be created under one Java class which is responsible for incoming request or response from / to clients and it should be created under controller package
+ 8. Each POJO class should have it's own DAO class
+
+ N.B:
+ 	1. Each Java Impelmentation class created (6) should have a default constructor which throws RemoteException.
+ 	2. The client application should be packaged with Hibernate Jar files to avoid Exception raised on Set or List of relationship "Bag Exception"
+  
+

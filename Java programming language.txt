@@ -1,0 +1,13 @@
+					Java programming language 
+A. JDBM API:
+JDBC is one of java API used to provide a mechanism id how java application communicate with database via different DBMS
+
+JDBC stands for connectivity in full!
+
+steps to configure /used JDBC
+------------------------------
+
+0.Road and register database drive (i.e corresponding to DBMS
+1.CREATE CONNECTION
+	Create con = DriverManager.getConnection(jdbcUrl, dbcUsername, dbcPassword)
+	eg: jdbcUrl = jdbc:postgresql://localhos:5432/databaseName

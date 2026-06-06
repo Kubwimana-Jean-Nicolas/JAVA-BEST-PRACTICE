@@ -1,0 +1,20 @@
+2026-05-07 01:46:51.652594+02:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: The object is already closed [90007-224]
+
+
+
+2026-05-18 18:55:48.337763+02:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "ROOM106" not found; SQL statement:
+delete Room106 from ROOMS [42102-224]
+2026-05-18 18:58:47.066256+02:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "delete [*]685833ec-8b77-4a76-8a7c-cf7befbf0774 from ROOMS"; expected "Approximate numeric"; SQL statement:
+delete 685833ec-8b77-4a76-8a7c-cf7befbf0774 from ROOMS [42001-224]
+2026-05-18 19:00:14.168266+02:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "delete [*]* from ROOMS"; expected "identifier"; SQL statement:
+delete * from ROOMS [42001-224]
+2026-05-18 19:02:41.604119+02:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "BOOKING" not found; SQL statement:
+select * from BOOKING [42102-224]
+2026-05-18 19:02:52.239105+02:00 jdbc[25]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "BOOKING" not found; SQL statement:
+select * from BOOKING [42102-224]
